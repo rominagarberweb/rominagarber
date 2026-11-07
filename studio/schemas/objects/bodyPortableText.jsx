@@ -68,7 +68,7 @@ export default {
           {title: 'Emphasis', value: 'em'},
           {
             title: 'Align left',
-            value: 'alignLeft',
+            value: 'alignLeft', 
             icon: FiAlignLeft,
             component: AlignLeft
           },
