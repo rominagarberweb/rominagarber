@@ -1,28 +1,40 @@
+import {defineField, defineType} from 'sanity'
 import {MdHeadsetMic} from 'react-icons/md'
 
-export default {
+export default defineType({
   name: 'agent',
   type: 'document',
   title: 'Agent',
   icon: MdHeadsetMic,
   fields: [
-    {
+    defineField({
+      name: 'enabled',
+      type: 'boolean',
+      title: 'Show on the site',
+      description:
+        'Turn this off and publish to hide the agent. The name, agency, and URL stay saved.',
+      initialValue: true,
+      options: {
+        layout: 'switch'
+      }
+    }),
+    defineField({
       name: 'name',
       type: 'string',
       title: 'Name',
       validation: Rule => Rule.required()
-    },
-    {
+    }),
+    defineField({
       name: 'agency',
       type: 'string',
       title: 'Agency',
       validation: Rule => Rule.required()
-    },
-    {
+    }),
+    defineField({
       title: 'URL',
       name: 'url',
       type: 'url',
       validation: Rule => Rule.required()
-    }
+    })
   ]
-}
+})
