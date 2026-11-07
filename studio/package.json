@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "sanity dev",
     "format": "prettier-eslint --write \"**/*.js\" \"!node_modules/**\"",
-    "build": "sanity build",
+    "build": "sanity build && sanity manifest extract --path dist/static",
     "start": "sanity start",
     "graphql-deploy": "sanity graphql deploy --playground",
     "lint": "eslint .",

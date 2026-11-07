@@ -31,6 +31,14 @@ export default defineConfig({
   title: 'rominagarbar',
   projectId: 'hic407cy',
   dataset: 'production',
+  // Canvas is the current name of the Create app.
+  apps: {
+    canvas: {
+      enabled: true,
+      // Lets "Link to Canvas" work from localhost against the deployed studio.
+      fallbackStudioOrigin: 'rominagarber-studio.netlify.app'
+    }
+  },
   plugins: [
     structureTool({
       structure: deskStructure
