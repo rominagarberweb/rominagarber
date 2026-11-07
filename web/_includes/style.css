@@ -3175,6 +3175,12 @@ time {
     margin: 0 1rem;
   }
 
+  /* Hero background matches the page, so its band padding reads as empty space. */
+  .book-hero:has(+ section.editions) {
+    margin-block-end: 0;
+    padding-block-end: 0;
+  }
+
   .featured-book-info h1,
   .featured-book-info h2,
   .book-info h1 {
@@ -3356,6 +3362,13 @@ li.edition-item a {
   section.series-hero figure,
   section.series-data > * {
     grid-column: 2 / 12;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  section.editions {
+    margin-block-start: 1.5rem;
+    margin-block-end: 4rem;
   }
 }
 
