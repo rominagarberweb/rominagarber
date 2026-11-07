@@ -12,7 +12,7 @@ export default defineType({
       type: 'boolean',
       title: 'Show on the site',
       description:
-        'Turn this off and publish to hide the agent. The name, agency, and URL stay saved.',
+        'Turn this off and publish to hide the agent. You can leave the name, agency, and URL in place, or clear them.',
       initialValue: true,
       options: {
         layout: 'switch'
@@ -22,19 +22,34 @@ export default defineType({
       name: 'name',
       type: 'string',
       title: 'Name',
-      validation: Rule => Rule.required()
+      validation: Rule =>
+        Rule.custom((value, context) => {
+          if (context.document?.enabled === false) return true
+          if (!value?.trim()) return 'Required'
+          return true
+        })
     }),
     defineField({
       name: 'agency',
       type: 'string',
       title: 'Agency',
-      validation: Rule => Rule.required()
+      validation: Rule =>
+        Rule.custom((value, context) => {
+          if (context.document?.enabled === false) return true
+          if (!value?.trim()) return 'Required'
+          return true
+        })
     }),
     defineField({
       title: 'URL',
       name: 'url',
       type: 'url',
-      validation: Rule => Rule.required()
+      validation: Rule =>
+        Rule.custom((value, context) => {
+          if (context.document?.enabled === false) return true
+          if (!value?.trim()) return 'Required'
+          return true
+        })
     })
   ]
 })
