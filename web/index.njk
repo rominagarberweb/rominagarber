@@ -11,6 +11,7 @@ socialImage: images/lobizona-preview.jpg
 {% set themeColorPrimary = homePage.theme.primary -%}
 {% set themeColorSecondary = homePage.theme.secondary -%}
 {% set themeColorTertiary = homePage.theme.tertiary -%}
+{% set themeColorOnHero = themeColorTertiary | accessibleColor(themeColorPrimary) -%}
 
 <section class="hero full-bleed">
   <div class="hero-background">
@@ -84,7 +85,7 @@ socialImage: images/lobizona-preview.jpg
 
     <div class="featured-book-info">
 
-    <h2 class="mt0 mb0" style="color: {{ themeColorTertiary  }};">{{ book.title }}</h2>
+    <h2 class="mt0 mb0" style="color: {{ themeColorOnHero }};">{{ book.title }}</h2>
 
     {% if book.hook %}
       {{ book.hook | markdownify | safe }}
@@ -93,8 +94,8 @@ socialImage: images/lobizona-preview.jpg
     <div class="book-actions">
 
       {# (pre-)order and GR TBR links go here #}
-      <a class="btn btn--featured-book" style="border-color: {{ themeColorTertiary  }}; color: {{ themeColorTertiary  }};" href="https://www.goodreads.com/book/show/51179882-lobizona" rel="noopener nofollow">Add to Goodreads TBR</a>
-      <a class="btn btn--featured-book" style="border-color: {{ themeColorTertiary  }}; color: {{ themeColorTertiary  }};" href="/books/{{ book.slug.current | url }}/"  rel="noopener">More About {{ book.title }}</a>
+      <a class="btn btn--featured-book" style="border-color: {{ themeColorOnHero }}; color: {{ themeColorOnHero }};" href="https://www.goodreads.com/book/show/51179882-lobizona" rel="noopener nofollow">Add to Goodreads TBR</a>
+      <a class="btn btn--featured-book" style="border-color: {{ themeColorOnHero }}; color: {{ themeColorOnHero }};" href="/books/{{ book.slug.current | url }}/"  rel="noopener">More About {{ book.title }}</a>
 
     </div>
 

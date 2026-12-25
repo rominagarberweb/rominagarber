@@ -25,7 +25,7 @@
 
           {% if currentEvent.content.venue.shortcode %}
             {# create the colored city block #}
-            <span aria-hidden="true" style="background-color: {{ currentEvent.content.venue.color }}">
+            <span aria-hidden="true" style="background-color: {{ currentEvent.content.venue.color }}{% if currentEvent.content.venue.color %}; color: {{ currentEvent.content.venue.color | contrastColor }}{% endif %}">
               <h2>{{- currentEvent.content.venue.shortcode -}}</h2>
             </span>
           {% endif %}
@@ -33,7 +33,7 @@
             <div class="eventlist-item__data">
 
               <time class="eventlist-date" datetime="{{ currentEvent.content.schedule.from }}">
-                {{- currentEvent.content.schedule.from | readableDate -}} &nbsp;<div style="color: #C0C4C8; display: inline">•</div>&nbsp;
+                {{- currentEvent.content.schedule.from | readableDate -}} &nbsp;<div style="color: var(--color-text-muted); display: inline">•</div>&nbsp;
                 {{ currentEvent.content.schedule.from | readableTime }}
               </time>
 
@@ -79,7 +79,7 @@
 
     {% if currentEvent.content.venue.shortcode %}
       {# create the colored city block #}
-      <span aria-hidden="true" style="background-color: {{ currentEvent.content.venue.color }}">
+      <span aria-hidden="true" style="background-color: {{ currentEvent.content.venue.color }}{% if currentEvent.content.venue.color %}; color: {{ currentEvent.content.venue.color | contrastColor }}{% endif %}">
         <h2>{{- currentEvent.content.venue.shortcode -}}</h2>
       </span>
     {% endif %}

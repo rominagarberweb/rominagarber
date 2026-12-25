@@ -6,6 +6,7 @@ templateClass: tmpl-book
 {% set themeColorPrimary = book.theme.primary -%}
 {% set themeColorSecondary = book.theme.secondary -%}
 {% set themeColorTertiary = book.theme.tertiary -%}
+{% set themeColorOnHero = themeColorTertiary | accessibleColor(themeColorPrimary) -%}
 
 {# robust slug extraction: prefer slug.current, then slug (string), then _id, then title #}
 {% set _rawSlug = (book.slug and (book.slug.current or book.slug)) or book._id or book.title %}
@@ -24,7 +25,7 @@ templateClass: tmpl-book
         loading="eager"    
       />
       <figcaption>{{ book.cover.caption }}</figcaption>
-      <p class="download-link"><span class="data-label" style="color: {{ themeColorTertiary }}">Download:</span> <a href="{{ book.original }}?dl=book-cover.jpg" rel="noopener nofollow">Large&nbsp;cover&nbsp;image&nbsp;
+      <p class="download-link"><span class="data-label" style="color: {{ themeColorOnHero }}">Download:</span> <a href="{{ book.original }}?dl=book-cover.jpg" rel="noopener nofollow">Large&nbsp;cover&nbsp;image&nbsp;
         </a></p>
     </figure>
   {% endif -%}
@@ -32,7 +33,7 @@ templateClass: tmpl-book
   <div class="book-info">
 
   {# generate the heading color and the buttons from the cms #}
-  <h1 class="mt0" style="color: {{ themeColorTertiary  }};">{{ book.title }}</h1>
+  <h1 class="mt0" style="color: {{ themeColorOnHero  }};">{{ book.title }}</h1>
 
   {% if book.hook %}
     {{ book.hook | markdownify | safe }}
@@ -46,27 +47,27 @@ templateClass: tmpl-book
       {# lets try another kind of dropdown #}
       <div data-menu-component>
         <input type="checkbox" role="button" aria-haspopup="true" id="toggle" class="vh btn">
-        <label for="toggle" class="btn btn--featured-book" style="border-color: {{ themeColorTertiary }}; color: {{ themeColorTertiary }};" data-opens-menu>
+        <label for="toggle" class="btn btn--featured-book" style="border-color: {{ themeColorOnHero }}; color: {{ themeColorOnHero }};" data-opens-menu>
           Buy book from <svg class="download-icon" width="16" height="8" viewBox="0 0 16 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M1 1L7.97059 7L14.9412 1" stroke="{{ themeColorTertiary }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1 1L7.97059 7L14.9412 1" stroke="{{ themeColorOnHero }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span class="vh expanded-text">expanded</span>
           <span class="vh collapsed-text">collapsed</span>
         </label>
         <div role="menu" data-menu-origin="left">
-          <ul style="background-color: {{ themeColorPrimary }}; border: 2px solid {{ themeColorTertiary }};">
+          <ul style="background-color: {{ themeColorPrimary }}; border: 2px solid {{ themeColorOnHero }};">
             {% set buyBookFromCount = 0 %}
             {% for buyBookFrom in book.buyBookFrom %}
             {% if buyBookFromCount < 8 %}
 
             <li><a
-            style="color: {{ themeColorTertiary }};"
+            style="color: {{ themeColorOnHero }};"
             href="{{ buyBookFrom.url | url }}"
              rel="noopener nofollow">{{ buyBookFrom.title }}
             {# <svg class="download-icon" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M27 19.5V28.5C27 29.2956 26.6839 30.0587 26.1213 30.6213C25.5587 31.1839 24.7956 31.5 24 31.5H7.5C6.70435 31.5 5.94129 31.1839 5.37868 30.6213C4.81607 30.0587 4.5 29.2956 4.5 28.5V12C4.5 11.2044 4.81607 10.4413 5.37868 9.87868C5.94129 9.31607 6.70435 9 7.5 9H16.5" stroke="{{ themeColorTertiary }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-              <path d="M22.5 4.5H31.5V13.5" stroke="{{ themeColorTertiary }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-              <path d="M15 21L31.5 4.5" stroke="{{ themeColorTertiary }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M27 19.5V28.5C27 29.2956 26.6839 30.0587 26.1213 30.6213C25.5587 31.1839 24.7956 31.5 24 31.5H7.5C6.70435 31.5 5.94129 31.1839 5.37868 30.6213C4.81607 30.0587 4.5 29.2956 4.5 28.5V12C4.5 11.2044 4.81607 10.4413 5.37868 9.87868C5.94129 9.31607 6.70435 9 7.5 9H16.5" stroke="{{ themeColorOnHero }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M22.5 4.5H31.5V13.5" stroke="{{ themeColorOnHero }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M15 21L31.5 4.5" stroke="{{ themeColorOnHero }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg> #}
             </a></li>
 
@@ -82,7 +83,7 @@ templateClass: tmpl-book
       {%- if book.addToGoodreads %}
 
         <a class="btn btn--featured-book"
-        style="border-color: {{ themeColorTertiary }}; color: {{ themeColorTertiary }};"
+        style="border-color: {{ themeColorOnHero }}; color: {{ themeColorOnHero }};"
         href="{{ book.addToGoodreads }}"
          rel="noopener">Add to Goodreads</a>
 
@@ -111,11 +112,11 @@ templateClass: tmpl-book
       {# make this color selected in the cms to match the book theme colors 3 #}
       <p>
         {%- if book.publishers.length > 0 %}
-          <span class="data-label" style="color: {{ themeColorTertiary }}">Publisher:</span>
+          <span class="data-label" style="color: {{ themeColorOnHero }}">Publisher:</span>
           <a href="{{ book.publishers[0].url }}"  rel="noopener">{{ book.publishers[0].title }}</a><br>
         {% endif -%}
         {%- if agent %}
-          <span class="data-label" style="color: {{ themeColorTertiary }}">Representation:</span>
+          <span class="data-label" style="color: {{ themeColorOnHero }}">Representation:</span>
           <a href="{{ agent.url }}">{{ agent.name }}, {{ agent.agency }}</a>
         {% endif -%}
       </p>
