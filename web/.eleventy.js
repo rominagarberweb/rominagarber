@@ -155,6 +155,54 @@ module.exports = function(eleventyConfig) {
     return luminance > 0.25 ? "#000000" : "#ffffff"
   })
 
+  eleventyConfig.addFilter("accessibleColor", function(foreground, background, minRatio) {
+    const target = typeof minRatio === "number" ? minRatio : 4.5
+
+    const parseHex = (value) => {
+      if (!value || typeof value !== "string") return null
+      let hex = value.trim().replace("#", "")
+      if (hex.length === 3) {
+        hex = hex.split("").map(ch => ch + ch).join("")
+      }
+      if (hex.length !== 6 || /[^0-9a-fA-F]/.test(hex)) return null
+      return [
+        parseInt(hex.slice(0, 2), 16),
+        parseInt(hex.slice(2, 4), 16),
+        parseInt(hex.slice(4, 6), 16)
+      ]
+    }
+
+    const toLinear = (c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4))
+    const luminance = ([r, g, b]) =>
+      0.2126 * toLinear(r / 255) + 0.7152 * toLinear(g / 255) + 0.0722 * toLinear(b / 255)
+    const contrast = (a, b) => {
+      const L1 = luminance(a)
+      const L2 = luminance(b)
+      const [hi, lo] = L1 > L2 ? [L1, L2] : [L2, L1]
+      return (hi + 0.05) / (lo + 0.05)
+    }
+    const toHex = ([r, g, b]) =>
+      `#${[r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("")}`
+
+    const fg = parseHex(foreground)
+    const bg = parseHex(background)
+    if (!fg || !bg) return foreground || "#000000"
+    if (contrast(fg, bg) >= target) return `#${foreground.trim().replace("#", "").length === 3
+      ? foreground.trim().replace("#", "").split("").map(ch => ch + ch).join("")
+      : foreground.trim().replace("#", "")}`
+
+    const lighten = luminance(bg) < 0.4
+    for (let step = 1; step <= 100; step++) {
+      const next = fg.map(channel => lighten
+        ? channel + (255 - channel) * (step / 100)
+        : channel * (1 - step / 100)
+      )
+      if (contrast(next, bg) >= target) return toHex(next)
+    }
+
+    return lighten ? "#ffffff" : "#000000"
+  })
+
   // Passthrough copy
   eleventyConfig.addPassthroughCopy('images')
   eleventyConfig.addPassthroughCopy('fonts')

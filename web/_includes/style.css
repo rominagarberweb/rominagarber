@@ -207,6 +207,21 @@
   --rho-libra-1: #F3DEDB;
   --rho-libra-2: #E4BAB4;
   --rho-libra-3: #2B4274;
+  --rho-capricorn-3: #335A6F;
+
+  /* Semantic roles. Palette tokens above stay as brand swatches. */
+  --color-text: var(--general-night-4);
+  --color-text-muted: #54585b;
+  --color-link: var(--rho-capricorn-3);
+  --color-accent: var(--rho-capricorn-3);
+  --color-button: #54585b;
+  --color-on-accent: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-surface-footer: var(--rho-cancer-1);
+  --color-border: var(--general-night-3);
+  --color-focus: #0049ca;
+  --manu-earth-ink: #597f5b;
+  --manu-moon-ink: #867537;
 
   /* Font families */
   --body-font: 'Manuale', georgia;
@@ -291,6 +306,7 @@ img[view-transition-name]{
 html,
 body {
   height: 100%;
+  background-color: var(--color-surface);
 }
 body {
   display:flex;
@@ -303,7 +319,8 @@ body {
   font-size: calc(100% + (20 - 16) * ( (100vw - 300px) / (1400 - 300)));
   line-height: 1.5;
   line-height: calc((1.3 * 1em) + (1.5 - 1.3) * ( (100vw - 300px) / (1400 - 300)));
-  color: var(--general-night-4);
+  color: var(--color-text);
+  background-color: var(--color-surface);
 }
 
 h1,
@@ -329,7 +346,7 @@ h3 {
 }
 
 a {
-  color: var(--rho-cancer-3);
+  color: var(--color-link);
 }
 /* a,
 a:visited {
@@ -449,7 +466,7 @@ blockquote {
 blockquote p {
   font-style: italic;
   padding-left: 1em;
-  color: var(--general-night-3);
+  color: var(--color-text-muted);
 }
 
 span.env-pill-test {
@@ -460,7 +477,7 @@ span.env-pill-test {
 }
 
 span.env-pill-dev {
-  color: var(--rho-cancer-3);
+  color: var(--rho-capricorn-3);
   background-color: var(--rho-cancer-1);
   padding: 4px 12px;
   border-radius: 50px;
@@ -468,9 +485,21 @@ span.env-pill-dev {
 
 /* Styles for users who prefer dark mode at the OS level */
 @media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: var(--general-night-2);
+    --color-text-muted: var(--general-night-2);
+    --color-link: var(--rho-cancer-3);
+    --color-accent: var(--rho-cancer-3);
+    --color-button: var(--general-night-2);
+    --color-on-accent: #000000;
+    --color-surface: var(--general-night-5);
+    --color-surface-footer: #060E13;
+    --color-border: var(--general-night-3);
+  }
+
   body {
-    background-color: var(--general-night-5);
-    color: var(--general-night-2);
+    background-color: var(--color-surface);
+    color: var(--color-text);
   }
   img,
   svg,
@@ -544,13 +573,13 @@ section.biolinks ol.social-icons {
 .large-card-wrapper .card p {
   font-size: 120%;
   font-weight: var(--body-bold);
-  color: var(--general-night-3);
+  color: var(--color-text-muted);
 }
 
 .large-card-wrapper ol li a .card p {
   font-size: 120%;
   font-weight: var(--body-bold);
-  color: var(--general-night-3);
+  color: var(--color-text-muted);
 }
 
 @media all and (max-width: 800px) {
@@ -581,7 +610,7 @@ section.biolinks ol.social-icons {
 
 .large-card-wrapper ol li a,
 .large-card-wrapper ol li a:visited {
-  color: var(--general-night-4);
+  color: var(--color-text);
 }
 
 .medium-card-wrapper {
@@ -661,7 +690,7 @@ a:active .card {
   display:flex;
   justify-content:space-between;
   font-family: var(--utility-font);
-  color: var(--general-night-3);
+  color: var(--color-text-muted);
 }
 
 .card-data-label {
@@ -676,7 +705,12 @@ a:active .card {
 
   ol.postlist a div.card li.postlist-item div.block p {
     color: var(--general-night-2);
-  } 
+  }
+
+  ol.postlist a div.card li div.block .read-more,
+  ol.postlist a div.card li div.block h3 {
+    color: var(--color-link);
+  }
 }
 
 
@@ -729,7 +763,7 @@ nav ul.primary-nav__list, nav ul.footer-nav__list {
 .footer-nav__list .footer-nav__item a {
   padding: .4em 1.2em;
   text-decoration: underline;
-  color: var(--rho-cancer-3);
+  color: var(--color-link);
 }
 
 .primary-nav__list li a.btn {
@@ -1020,7 +1054,7 @@ and sit horizontally central like this tutorial - https://codepen.io/andybelldes
 }
 
 footer {
-  background-color: var(--rho-cancer-1);
+  background-color: var(--color-surface-footer);
 }
 
 footer .footer-content {
@@ -1047,7 +1081,7 @@ section.biolinks ol.social-icons li {
 
 footer .footer-content div ol.social-icons li a svg.social-icon,
 li a svg.social-icon {
-  fill: var(--rho-cancer-3);
+  fill: var(--color-link);
   height: 24px;
 }
 
@@ -1124,7 +1158,7 @@ footer .footer-content nav.footer-nav ul.footer-nav__list li {
 
 @media (prefers-color-scheme: dark) {
   footer {
-    background-color: #060E13;
+    background-color: var(--color-surface-footer);
   }
 }
 
@@ -1181,7 +1215,7 @@ section.instagram-feed img {
    ========================================================================== */
 
 form.newsletter-sign-up label span.data-label {
-  color: var(--rho-cancer-3);
+  color: var(--color-link);
 }
 
 .email-form {
@@ -1197,7 +1231,7 @@ form.newsletter-sign-up label span.data-label {
 button.email-btn,
 button.inquiry-btn {
   padding: .6em;
-  border: 2px solid var(--rho-cancer-3);
+  border: 2px solid var(--color-accent);
   font-size: smaller;
   font-family: inherit;
 }
@@ -1224,22 +1258,22 @@ form.editing-services-interest .email-field {
 .name-field::-webkit-input-placeholder,
 .message-field::-webkit-input-placeholder,
 .email-field::-webkit-input-placeholder { /* Chrome/Opera/Safari */
-  color: var(--rho-cancer-3);
+  color: var(--color-link);
 }
 .name-field::-moz-placeholder,
 .message-field::-moz-placeholder,
 .email-field::-moz-placeholder { /* Firefox 19+ */
-  color: var(--rho-cancer-3);
+  color: var(--color-link);
 }
 .name-field:-ms-input-placeholder,
 .message-field:-ms-input-placeholder,
 .email-field:-ms-input-placeholder { /* IE 10+ */
-  color: var(--rho-cancer-3);
+  color: var(--color-link);
 }
 .name-field:-moz-placeholder,
 .message-field:-moz-placeholder,
 .email-field:-moz-placeholder { /* Firefox 18- */
-  color: var(--rho-cancer-3);
+  color: var(--color-link);
 }
 
 button.email-btn,
@@ -1249,7 +1283,7 @@ button.inquiry-btn {
   cursor: pointer;
   background-color: transparent;
   font-family: var(--utility-font);
-  color: var(--rho-cancer-3);
+  color: var(--color-link);
   font-weight: 542;
   position: relative;
 }
@@ -1261,8 +1295,8 @@ button.email-btn {
 button.inquiry-btn {
   border-top-left-radius: var(--large-br);
   border-bottom-left-radius: var(--large-br);
-  background-color: var(--rho-cancer-3);
-  color: whitesmoke;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 
@@ -1292,7 +1326,7 @@ textarea.message-field {
   button.email-btn {
     border-radius: var(--large-br);
     margin-bottom: .8rem;
-    border-left: 2px solid var(--rho-cancer-3);
+    border-left: 2px solid var(--color-accent);
   }
 }
 
@@ -1374,34 +1408,34 @@ a.btn--primary,
 button.btn--primary {
   background-color: none;
   background: none;
-  border-color: var(--general-night-3);
-  border: 2px solid var(--general-night-3);
+  border-color: var(--color-button);
+  border: 2px solid var(--color-button);
   border-radius: var(--large-br);
-  color: var(--general-night-3);
+  color: var(--color-button);
 }
 
 .btn--secondary,
 a.btn--secondary,
 button.btn-secondary {
   background-color: none;
-  border: 2px solid var(--general-night-3);
+  border: 2px solid var(--color-button);
   border-radius: var(--large-br);
-  color: var(--general-night-3);
+  color: var(--color-button);
 }
 
 .btn--posts,
 a.btn-posts {
-  border: 2px solid var(--rho-cancer-3);
-  color: var(--rho-cancer-3);
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
   border-radius: var(--large-br);
 }
 
 .btn--photos,
 a.btn-photos {
-  border: 2px solid var(--manu-earth-3);
-  color: var(--manu-earth-3);
+  border: 2px solid var(--manu-earth-ink);
+  color: var(--manu-earth-ink);
   border-radius: var(--large-br);
-}.bt
+}
 
 /* a.btn--secondary svg, */
 .btn svg,
@@ -1537,10 +1571,22 @@ a.btn--hero {
 
 .btn--featured-book,
 a.btn--featured-book {
-  color: var(--manu-moon-3);
-  border: 2px solid var(--manu-moon-3);
+  color: var(--manu-moon-ink);
+  border: 2px solid var(--manu-moon-ink);
   border-radius: var(--large-br);
   margin: 0 .6em .4em 0;
+}
+
+label.btn--featured-book {
+  display: inline-flex;
+  align-items: center;
+}
+
+label.btn--featured-book svg.download-icon {
+  height: 0.5em;
+  width: auto;
+  margin-inline-start: 0.6em;
+  transform: none;
 }
 
 .btn--text-only,
@@ -1551,20 +1597,24 @@ a.btn--text-only {
 @media (prefers-color-scheme: dark) {
   .btn--featured-book,
   a.btn--featured-book,
-  .btn svg,
-  a.btn svg {
-    filter: brightness(1.4);
+  label.btn--featured-book {
+    color: var(--general-night-1) !important;
+    border-color: var(--general-night-1) !important;
+    filter: none;
+  }
+  .btn--featured-book svg,
+  a.btn--featured-book svg,
+  .btn--featured-book svg path {
+    stroke: var(--general-night-1);
+    filter: none;
   }
   [role="menu"] ul {
     background-color: var(--general-night-5) !important;
-    filter: brightness(1.4);
+    border-color: var(--general-night-1) !important;
+    filter: none;
   }
-  .btn--primary,
-  a.btn--primary,
-  button.btn--primary {
-    border-color: var(--general-night-2);
-    border: 2px solid var(--general-night-2);
-    color: var(--general-night-2);
+  [role="menu"] ul a {
+    color: var(--general-night-1) !important;
   }
 }
 
@@ -1818,7 +1868,7 @@ p.download-link {
 
 p.download-link a,
 p.download-link a:visited {
-  color: var(--general-night-4);
+  color: var(--color-text);
 }
 
 span.data-label,
@@ -1826,7 +1876,7 @@ span.data-label,
   font-family: sans-serif;
   font-weight: 500;
   font-variant-caps: small-caps;
-  color: var(--general-night-4);
+  color: var(--color-text);
   letter-spacing: .08em;
   text-transform: uppercase;
   font-size: smaller;
@@ -1847,7 +1897,7 @@ section.bio .data-label,
 div.agent span.data-label,
 div.publishers span.data-label,
 section.series-data span.data-label {
-  color: var(--general-night-3);
+  color: var(--color-text-muted);
 }
 
 section.bio .bio-text .publishers {
@@ -1905,7 +1955,7 @@ section.blog-posts .more-link {
 }
 
 .more-link svg {
-  stroke: var(--general-night-3);
+  stroke: var(--color-text-muted);
 }
 
 /* article {
@@ -1957,7 +2007,7 @@ ol.postlist li.postlist-item:last-child {
 }
 
 ol.postlist li.postlist-item a.postlist-link h3 {
-  color: var(--general-night-4);
+  color: var(--color-text);
   display: flex;
 }
 
@@ -1978,18 +2028,18 @@ ol.postlist a div.card {
 }
 
 ol.postlist a div.card li p {
-  color: var(--general-night-4);
+  color: var(--color-text);
 }
 
 ol.postlist a div.card li time {
-  color: var(--general-night-3);
+  color: var(--color-text-muted);
 }
 
 ol.postlist a div.card li div.block .read-more,
 ol.postlist a div.card li div.block h3 {
   text-decoration: underline;
   margin-top: .8rem;
-  color: var(--rho-cancer-3);
+  color: var(--color-link);
 }
 
 .read-more {
@@ -2040,7 +2090,7 @@ ol.postlist li.postlist-item .block p {
 }
 
 ol.postlist li.postlist-item time {
-  color: var(--general-night-3);
+  color: var(--color-text-muted);
 }
 
 
@@ -2144,9 +2194,9 @@ li.eventlist-item span {
   width: 100px;
   height: 100px;
   margin-right: .8em;
-  color: var(--alpha-night);
+  color: var(--general-night-1);
   font-weight: var(--body-semi-bold);
-  background-color: var(--general-night-3);
+  background-color: var(--general-night-4);
   border-radius: var(--large-br);
 }
 
@@ -2158,7 +2208,7 @@ li.eventlist-item-past span {
 li.eventlist-item a.eventlist-link {
   max-width:60ch;
   flex: 2;
-  color: var(--general-night-4);
+  color: var(--color-text);
 }
 
 li.eventlits-item time.eventlist-date {
@@ -2192,7 +2242,7 @@ ol.eventlist .eventlist-item a.btn {
     grid-column: 1 / 13;
   }
   ol.eventlist time {
-    color: var(--general-night-3);
+    color: var(--color-text-muted);
   }
 }
 
@@ -2226,7 +2276,7 @@ section.event div.eventbanner {
   font-family: sans-serif;
   font-weight: 700;
   letter-spacing: 1.2;
-  color: var(--alpha-night);
+  color: var(--color-text);
 }
 
 @supports (font-variation-settings: normal) {
@@ -2643,7 +2693,7 @@ section.speaking h1,
 
 .speaking-photo-credit {
   display: block;
-  color: var(--general-night-3);
+  color: var(--color-text-muted);
   font-family: var(--utility-font);
   font-size: 0.85rem;
   margin-top: 0.3rem;
@@ -2722,7 +2772,7 @@ section.speaking h1,
 
 .speaking-review em {
   margin-left: -.1em;
-  color: var(--general-night-3);
+  color: var(--color-text-muted);
   font-style: italic;
 }
 
@@ -2896,7 +2946,7 @@ div.featured-book-info h1,
   list-style: disc;
   margin: 1.2rem 0 0;
   padding: 0 0 0 1.2rem;
-  color: var(--general-night-4);
+  color: var(--color-text);
   
 }
 
@@ -2935,7 +2985,7 @@ div.featured-book-info h1,
 
 .book-data a,
 .book-data a:visited {
-  color: var(--general-night-4);
+  color: var(--color-text);
 }
 
 .book-reviews {
@@ -2982,7 +3032,7 @@ figure.book-press-items-figure {
 }
 
 .book-press-items ul li time {
-  color: var(--general-night-3);
+  color: var(--color-text-muted);
   font-variant-caps: all-small-caps;
   font-size: 100%;
   font-size: calc(100% + (20 - 16) * ( (100vw - 300px) / (1400 - 300)));
@@ -3008,7 +3058,7 @@ time {
 .book-reviews em,
 .series-reviews em {
   margin-left: -.1em;
-  color: var(--general-night-3);
+  color: var(--color-text-muted);
 }
 
 .book-reviews p em,
@@ -3183,8 +3233,16 @@ time {
 
   .featured-book-info h1,
   .featured-book-info h2,
-  .book-info h1 {
-    filter: brightness(1.4);
+  .book-info h1,
+  .book-hero h1 {
+    color: var(--general-night-1) !important;
+    filter: none;
+  }
+
+  .featured-book .data-label,
+  .book-hero .data-label,
+  .book-data .data-label {
+    color: var(--general-night-1) !important;
   }
 
   .book-data a,
@@ -3271,13 +3329,11 @@ section.editions h2,
 .series-books {
   /* padding-block: 6rem; */
   grid-column: 3 / 11;
-  /* grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); */
 }
 
 /* Wider layout specifically for the home page list */
 section.books.books--wide ol.booklist {
   grid-column: 2 / 12; /* expand one column on each side */
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 1.5rem 1rem;
 }
 
@@ -3288,7 +3344,6 @@ section.books.books--wide ol.booklist {
   section.editions h2,
   section.books.books--wide ol.booklist {
     grid-column: 2 / 12;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   }
 }
 
@@ -3298,17 +3353,113 @@ section.books.books--wide ol.booklist {
   section.editions h2,
   section.books.books--wide ol.booklist {
     grid-column: 1 / 13;
-    /* grid-template-columns: 1fr; */
   }
 }
 
 ol.booklist,
 div.books-international ol {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none;
   gap: 1.5em 1em;
   padding: 0;
+}
+
+div.books-international ol {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+@media (max-width: 359px) {
+  ol.booklist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Small screens: lists are nearly full width. */
+@media (min-width: 560px) and (max-width: 719px) {
+  ol.booklist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  ol.booklist:has(> :nth-child(4):last-child),
+  ol.booklist:has(> :nth-child(10):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 720px) and (max-width: 800px) {
+  ol.booklist {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  ol.booklist:has(> :nth-child(9):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Homepage list is wider than the lists on books, series, and book pages. */
+@media (min-width: 801px) {
+  section.books.books--wide ol.booklist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  section.books.books--wide ol.booklist {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1260px) {
+  section.books.books--wide ol.booklist {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 801px) {
+  section.books:not(.books--wide) ol.booklist,
+  section.editions ol.booklist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1049px) {
+  section.books:not(.books--wide) ol.booklist:has(> :nth-child(4):last-child),
+  section.books:not(.books--wide) ol.booklist:has(> :nth-child(10):last-child),
+  section.editions ol.booklist:has(> :nth-child(4):last-child),
+  section.editions ol.booklist:has(> :nth-child(10):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1050px) {
+  section.books:not(.books--wide) ol.booklist,
+  section.editions ol.booklist {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  section.books:not(.books--wide) ol.booklist:has(> :nth-child(9):last-child),
+  section.editions ol.booklist:has(> :nth-child(9):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1320px) {
+  section.books:not(.books--wide) ol.booklist,
+  section.editions ol.booklist {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  section.books:not(.books--wide) ol.booklist:has(> :nth-child(9):last-child),
+  section.editions ol.booklist:has(> :nth-child(9):last-child) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 360px) and (max-width: 559px) {
+  ol.booklist:has(> :nth-child(9):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 ol.serieslist {
@@ -3601,7 +3752,7 @@ li.edition-item a {
 }
 
 .simple-page-gate__error {
-  color: var(--rho-cancer-3);
+  color: var(--color-link);
   margin-top: 0.8rem;
 }
 

@@ -41,11 +41,11 @@ templateClass: tmpl-series
   <div class="book-data">      
     <p>
         {%- if series.publishers.length > 0 %}
-          <span class="data-label" style="color: {{ themeColorTertiary }}">Publisher:</span>
+          <span class="data-label">Publisher:</span>
           <a href="{{ series.publishers[0].url }}"  rel="noopener">{{ series.publishers[0].title }}</a><br>
         {% endif -%}
         {%- if agent %}
-          <span class="data-label" style="color: {{ themeColorTertiary }}">Representation:</span>
+          <span class="data-label">Representation:</span>
           <a href="{{ agent.url }}">{{ agent.name }}, {{ agent.agency }}</a>
         {% endif -%}
       </p>

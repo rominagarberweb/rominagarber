@@ -31,8 +31,13 @@ function urlFor(source) {
       return this
     },
     
+    auto(mode) {
+      this._builder = this._builder.auto(mode)
+      return this
+    },
+
     url() {
-      const url = this._builder.url()
+      const url = this._builder.auto('format').url()
       const separator = url.includes('?') ? '&' : '?'
       return `${url}${separator}no-cookies=true`
     }

@@ -3,34 +3,41 @@ const nav = document.querySelector('.nav-mobile')
 const navToggle = document.querySelector('.nav-toggle')
 let isNavOpen = false
 
+const setNavOpen = open => {
+  isNavOpen = open
+  navToggle.classList.toggle('active', open)
+  nav.classList.toggle('active', open)
+  nav.inert = !open
+  nav.setAttribute('aria-hidden', open ? 'false' : 'true')
+  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false')
+  body.classList.toggle('scroll-lock', open)
+}
+
 const open = () => {
-  isNavOpen = true
-  navToggle.classList.add('active')
+  setNavOpen(true)
   navToggle.focus()
-  nav.classList.add('active')
-  nav.setAttribute('aria-hidden', false)
-  document.querySelector('body').classList.add('scroll-lock')
 }
 
 const close = () => {
-  isNavOpen = false
-  navToggle.classList.remove('active')
-  nav.classList.remove('active')
-  nav.setAttribute('aria-hidden', true)
-  document.querySelector('body').classList.remove('scroll-lock')
+  const focusWasInNav = nav.contains(document.activeElement)
+  setNavOpen(false)
+  if (focusWasInNav) {
+    navToggle.focus()
+  }
 }
 
-const toggleNav = e => {
-    if (!isNavOpen) {
-      open()
-    } else {
-      close()
-    }
+const toggleNav = () => {
+  if (!isNavOpen) {
+    open()
+  } else {
+    close()
+  }
 }
 
 const escClose = e => {
-  if (e.key === 'Escape') {
+  if (e.key === 'Escape' && isNavOpen) {
     close()
+    navToggle.focus()
   }
 }
 
