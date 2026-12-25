@@ -3329,13 +3329,11 @@ section.editions h2,
 .series-books {
   /* padding-block: 6rem; */
   grid-column: 3 / 11;
-  /* grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); */
 }
 
 /* Wider layout specifically for the home page list */
 section.books.books--wide ol.booklist {
   grid-column: 2 / 12; /* expand one column on each side */
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 1.5rem 1rem;
 }
 
@@ -3346,7 +3344,6 @@ section.books.books--wide ol.booklist {
   section.editions h2,
   section.books.books--wide ol.booklist {
     grid-column: 2 / 12;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   }
 }
 
@@ -3356,17 +3353,113 @@ section.books.books--wide ol.booklist {
   section.editions h2,
   section.books.books--wide ol.booklist {
     grid-column: 1 / 13;
-    /* grid-template-columns: 1fr; */
   }
 }
 
 ol.booklist,
 div.books-international ol {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none;
   gap: 1.5em 1em;
   padding: 0;
+}
+
+div.books-international ol {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+@media (max-width: 359px) {
+  ol.booklist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Small screens: lists are nearly full width. */
+@media (min-width: 560px) and (max-width: 719px) {
+  ol.booklist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  ol.booklist:has(> :nth-child(4):last-child),
+  ol.booklist:has(> :nth-child(10):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 720px) and (max-width: 800px) {
+  ol.booklist {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  ol.booklist:has(> :nth-child(9):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Homepage list is wider than the lists on books, series, and book pages. */
+@media (min-width: 801px) {
+  section.books.books--wide ol.booklist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  section.books.books--wide ol.booklist {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1260px) {
+  section.books.books--wide ol.booklist {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 801px) {
+  section.books:not(.books--wide) ol.booklist,
+  section.editions ol.booklist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1049px) {
+  section.books:not(.books--wide) ol.booklist:has(> :nth-child(4):last-child),
+  section.books:not(.books--wide) ol.booklist:has(> :nth-child(10):last-child),
+  section.editions ol.booklist:has(> :nth-child(4):last-child),
+  section.editions ol.booklist:has(> :nth-child(10):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1050px) {
+  section.books:not(.books--wide) ol.booklist,
+  section.editions ol.booklist {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  section.books:not(.books--wide) ol.booklist:has(> :nth-child(9):last-child),
+  section.editions ol.booklist:has(> :nth-child(9):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1320px) {
+  section.books:not(.books--wide) ol.booklist,
+  section.editions ol.booklist {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  section.books:not(.books--wide) ol.booklist:has(> :nth-child(9):last-child),
+  section.editions ol.booklist:has(> :nth-child(9):last-child) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 360px) and (max-width: 559px) {
+  ol.booklist:has(> :nth-child(9):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 ol.serieslist {
