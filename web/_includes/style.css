@@ -329,7 +329,7 @@ h3 {
 }
 
 a {
-  color: var(--rho-cancer-3);
+  color: var(--rho-Capricorn-3);
 }
 /* a,
 a:visited {
@@ -676,7 +676,12 @@ a:active .card {
 
   ol.postlist a div.card li.postlist-item div.block p {
     color: var(--general-night-2);
-  } 
+  }
+
+  ol.postlist a div.card li div.block .read-more,
+  ol.postlist a div.card li div.block h3 {
+    color: var(--rho-cancer-3);
+  }
 }
 
 
@@ -729,7 +734,7 @@ nav ul.primary-nav__list, nav ul.footer-nav__list {
 .footer-nav__list .footer-nav__item a {
   padding: .4em 1.2em;
   text-decoration: underline;
-  color: var(--rho-cancer-3);
+  color: var(--rho-Capricorn-3);
 }
 
 .primary-nav__list li a.btn {
@@ -961,6 +966,10 @@ nav ul.primary-nav__list, nav ul.footer-nav__list {
     font-style: italic;
   }
   
+  a {
+    color: var(--rho-cancer-3);
+  }
+
   .primary-nav__list .primary-nav__item a,
   .footer-nav__list .footer-nav__item a {
     color: var(--general-night-1);
@@ -1374,25 +1383,25 @@ a.btn--primary,
 button.btn--primary {
   background-color: none;
   background: none;
-  border-color: var(--general-night-3);
-  border: 2px solid var(--general-night-3);
+  border-color: #54585b;
+  border: 2px solid #54585b;
   border-radius: var(--large-br);
-  color: var(--general-night-3);
+  color: #54585b;
 }
 
 .btn--secondary,
 a.btn--secondary,
 button.btn-secondary {
   background-color: none;
-  border: 2px solid var(--general-night-3);
+  border: 2px solid #54585b;
   border-radius: var(--large-br);
-  color: var(--general-night-3);
+  color: #54585b;
 }
 
 .btn--posts,
 a.btn-posts {
-  border: 2px solid var(--rho-cancer-3);
-  color: var(--rho-cancer-3);
+  border: 2px solid var(--rho-Capricorn-3);
+  color: var(--rho-Capricorn-3);
   border-radius: var(--large-br);
 }
 
@@ -1549,15 +1558,31 @@ a.btn--text-only {
 }
 
 @media (prefers-color-scheme: dark) {
+  .btn--posts,
+  a.btn-posts {
+    border-color: var(--rho-cancer-3);
+    color: var(--rho-cancer-3);
+  }
   .btn--featured-book,
   a.btn--featured-book,
-  .btn svg,
-  a.btn svg {
-    filter: brightness(1.4);
+  label.btn--featured-book {
+    color: var(--general-night-1) !important;
+    border-color: var(--general-night-1) !important;
+    filter: none;
+  }
+  .btn--featured-book svg,
+  a.btn--featured-book svg,
+  .btn--featured-book svg path {
+    stroke: var(--general-night-1);
+    filter: none;
   }
   [role="menu"] ul {
     background-color: var(--general-night-5) !important;
-    filter: brightness(1.4);
+    border-color: var(--general-night-1) !important;
+    filter: none;
+  }
+  [role="menu"] ul a {
+    color: var(--general-night-1) !important;
   }
   .btn--primary,
   a.btn--primary,
@@ -1989,7 +2014,7 @@ ol.postlist a div.card li div.block .read-more,
 ol.postlist a div.card li div.block h3 {
   text-decoration: underline;
   margin-top: .8rem;
-  color: var(--rho-cancer-3);
+  color: var(--rho-Capricorn-3);
 }
 
 .read-more {
@@ -3183,8 +3208,15 @@ time {
 
   .featured-book-info h1,
   .featured-book-info h2,
-  .book-info h1 {
-    filter: brightness(1.4);
+  .book-info h1,
+  .book-hero h1 {
+    color: var(--general-night-1) !important;
+    filter: none;
+  }
+
+  .featured-book .data-label,
+  .book-hero .data-label {
+    color: var(--general-night-1) !important;
   }
 
   .book-data a,
@@ -3601,7 +3633,7 @@ li.edition-item a {
 }
 
 .simple-page-gate__error {
-  color: var(--rho-cancer-3);
+  color: var(--rho-Capricorn-3);
   margin-top: 0.8rem;
 }
 
