@@ -1577,6 +1577,18 @@ a.btn--featured-book {
   margin: 0 .6em .4em 0;
 }
 
+label.btn--featured-book {
+  display: inline-flex;
+  align-items: center;
+}
+
+label.btn--featured-book svg.download-icon {
+  height: 0.5em;
+  width: auto;
+  margin-inline-start: 0.6em;
+  transform: none;
+}
+
 .btn--text-only,
 a.btn--text-only {
   border: 2px solid transparent;
